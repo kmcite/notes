@@ -6,25 +6,23 @@ version: 1.0.0+1
 environment:
   sdk: ^3.10.0
 dependencies:
-  forui:
   flutter:
     sdk: flutter
   cupertino_icons:
-  colornames:
+  forui:
+  # colornames:
   path_provider:
   build_runner:
-  package_info_plus:
-  file_picker:
-  uuid:
+  # package_info_plus:
+  # file_picker:
+  # uuid:
   objectbox: ^5.0.0
   objectbox_flutter_libs: ^5.0.0
-  navigation_builder: ^0.0.4
-  shared_preferences: ^2.5.3
-  shadcn_ui: ^0.52.0
-  alien_signals: ^2.1.2
-  # spark:
-  #   path: C://Users//Adn//CascadeProjects//spark
-  #  spark: any
+  # navigation_builder: ^0.0.4
+  # shared_preferences: ^2.5.3
+  # shadcn_ui: ^0.54.0
+  path: ^1.9.1
+  redux: ^5.0.0
 dev_dependencies:
   objectbox_generator: ^5.0.0
   flutter_launcher_icons:

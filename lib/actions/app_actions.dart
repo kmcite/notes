@@ -1,0 +1,3 @@
+class AppActions {
+  const AppActions();
+}

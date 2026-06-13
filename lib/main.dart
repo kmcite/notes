@@ -1,27 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:notes/features/app.dart';
-import 'package:notes/utils/model.dart';
-export 'package:shared_preferences/shared_preferences.dart';
+import 'package:forui/forui.dart';
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  runApp(App());
-}
+import 'package:notes/actions/objectbox_actions.dart';
+import 'package:notes/middlewares/navigation_mw.dart';
+import 'package:notes/models/store.dart';
+import 'package:notes/ui/screens/home_screen.dart';
+import 'package:notes/ui/ui.dart';
 
-class App extends UI {
-  const App({super.key});
+void main() => runApp(ApplicationView());
 
+class ApplicationView extends UI {
+  const ApplicationView({super.key});
   @override
-  Widget build(BuildContext context) {
-    return ApplicationView();
+  void init() {
+    apply(InitObjectBoxAction());
   }
 
-  // Future<void> init() async {
-  //   final store = await openStore();
-  //   putService(store);
-  //   final preferences = await SharedPreferences.getInstance();
-  //   putService(preferences);
-  //   putRepository(NotesRepository());
-  //   putRepository(ConfigurationRepository());
-  // }
+  @override
+  Widget build(context) {
+    final loading = state.loading;
+    return MaterialApp(
+      navigatorKey: navigatorKey,
+      debugShowCheckedModeBanner: false,
+      builder: (context, child) {
+        return FTheme(
+          data: state.config.effectiveTheme.touch,
+          child: child!,
+        );
+      },
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
+      themeMode: state.config.themeMode,
+      home: loading ? CircularProgressIndicator() : HomeScreen(),
+    );
+  }
 }
