@@ -9,18 +9,19 @@
 import 'dart:typed_data';
 
 import 'package:flat_buffers/flat_buffers.dart' as fb;
-import 'package:notes/models/note.dart';
 import 'package:objectbox/internal.dart'
     as obx_int; // generated code can access "internal" functionality
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
+
+import 'data/models/note_model.dart';
 
 export 'package:objectbox/objectbox.dart'; // so that callers only have to import this file
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
     id: const obx_int.IdUid(1, 6080516527894194749),
-    name: 'Note',
+    name: 'NoteModel',
     lastPropertyId: const obx_int.IdUid(9, 3835512858604430729),
     flags: 0,
     properties: <obx_int.ModelProperty>[
@@ -121,16 +122,24 @@ obx_int.ModelDefinition getObjectBoxModel() {
     // Typically, this is done with `dart run build_runner build`.
     generatorVersion: obx_int.GeneratorVersion.v2025_12_16,
     entities: _entities,
-    lastEntityId: const obx_int.IdUid(2, 2115039255357664149),
+    lastEntityId: const obx_int.IdUid(3, 1624741392013322441),
     lastIndexId: const obx_int.IdUid(0, 0),
     lastRelationId: const obx_int.IdUid(0, 0),
     lastSequenceId: const obx_int.IdUid(0, 0),
-    retiredEntityUids: const [2115039255357664149],
+    retiredEntityUids: const [2115039255357664149, 1624741392013322441],
     retiredIndexUids: const [],
     retiredPropertyUids: const [
       5243754492761767624,
       2821686556758027279,
       886081747249739279,
+      2174434040092548074,
+      6218185336977885966,
+      1672266513810149305,
+      2684199849936223641,
+      2698325251989212390,
+      2789360028883977782,
+      2211469361230119815,
+      8094650506662646172,
     ],
     retiredRelationUids: const [],
     modelVersion: 5,
@@ -139,15 +148,15 @@ obx_int.ModelDefinition getObjectBoxModel() {
   );
 
   final bindings = <Type, obx_int.EntityDefinition>{
-    Note: obx_int.EntityDefinition<Note>(
+    NoteModel: obx_int.EntityDefinition<NoteModel>(
       model: _entities[0],
-      toOneRelations: (Note object) => [],
-      toManyRelations: (Note object) => {},
-      getId: (Note object) => object.id,
-      setId: (Note object, int id) {
+      toOneRelations: (NoteModel object) => [],
+      toManyRelations: (NoteModel object) => {},
+      getId: (NoteModel object) => object.id,
+      setId: (NoteModel object, int id) {
         object.id = id;
       },
-      objectToFB: (Note object, fb.Builder fbb) {
+      objectToFB: (NoteModel object, fb.Builder fbb) {
         final titleOffset = fbb.writeString(object.title);
         final detailsOffset = fbb.writeString(object.details);
         fbb.startTable(10);
@@ -184,7 +193,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
           false,
         );
         final object =
-            Note(
+            NoteModel(
                 id: idParam,
                 title: titleParam,
                 details: detailsParam,
@@ -220,43 +229,45 @@ obx_int.ModelDefinition getObjectBoxModel() {
   return obx_int.ModelDefinition(model, bindings);
 }
 
-/// [Note] entity fields to define ObjectBox queries.
-class Note_ {
-  /// See [Note.id].
-  static final id = obx.QueryIntegerProperty<Note>(_entities[0].properties[0]);
+/// [NoteModel] entity fields to define ObjectBox queries.
+class NoteModel_ {
+  /// See [NoteModel.id].
+  static final id = obx.QueryIntegerProperty<NoteModel>(
+    _entities[0].properties[0],
+  );
 
-  /// See [Note.title].
-  static final title = obx.QueryStringProperty<Note>(
+  /// See [NoteModel.title].
+  static final title = obx.QueryStringProperty<NoteModel>(
     _entities[0].properties[1],
   );
 
-  /// See [Note.details].
-  static final details = obx.QueryStringProperty<Note>(
+  /// See [NoteModel.details].
+  static final details = obx.QueryStringProperty<NoteModel>(
     _entities[0].properties[2],
   );
 
-  /// See [Note.editing].
-  static final editing = obx.QueryBooleanProperty<Note>(
+  /// See [NoteModel.editing].
+  static final editing = obx.QueryBooleanProperty<NoteModel>(
     _entities[0].properties[3],
   );
 
-  /// See [Note.timeCreated].
-  static final timeCreated = obx.QueryDateProperty<Note>(
+  /// See [NoteModel.timeCreated].
+  static final timeCreated = obx.QueryDateProperty<NoteModel>(
     _entities[0].properties[4],
   );
 
-  /// See [Note.statusIndex].
-  static final statusIndex = obx.QueryIntegerProperty<Note>(
+  /// See [NoteModel.statusIndex].
+  static final statusIndex = obx.QueryIntegerProperty<NoteModel>(
     _entities[0].properties[5],
   );
 
-  /// See [Note.typeIndex].
-  static final typeIndex = obx.QueryIntegerProperty<Note>(
+  /// See [NoteModel.typeIndex].
+  static final typeIndex = obx.QueryIntegerProperty<NoteModel>(
     _entities[0].properties[6],
   );
 
-  /// See [Note.wasBeforeIndex].
-  static final wasBeforeIndex = obx.QueryIntegerProperty<Note>(
+  /// See [NoteModel.wasBeforeIndex].
+  static final wasBeforeIndex = obx.QueryIntegerProperty<NoteModel>(
     _entities[0].properties[7],
   );
 }
