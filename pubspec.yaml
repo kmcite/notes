@@ -1,6 +1,6 @@
 name: notes
-description: "Liquid-glass notes app — local ObjectBox storage, Provider state."
-publish_to: "none"
+description: "Keep-style notes — shared_database storage, Provider, Material 3 UI."
+publish_to: 'none'
 version: 1.0.0+1
 
 environment:
@@ -8,14 +8,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  path_provider:
-  objectbox: ^5.0.0
-  objectbox_flutter_libs: ^5.0.0
-  path: ^1.9.1
-  provider: ^6.1.5
+  share_plus: ^13.3.1
+  image_picker: ^1.1.2
+  shared_database:
+    path: ../../next_generation/shared_database
+  material_ui: ^1.11.1
 dev_dependencies:
-  build_runner: ^2.4.0
-  objectbox_generator: ^5.0.0
   flutter_launcher_icons:
   flutter_lints: ^6.0.0
 flutter:

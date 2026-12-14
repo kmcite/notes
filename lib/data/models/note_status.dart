@@ -1,1 +1,0 @@
-enum NoteStatus { complete, incomplete }

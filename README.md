@@ -1,11 +1,6 @@
 # Notes
 
-Flutter notes app with **local ObjectBox** storage, **Provider** (`ChangeNotifier`), and a **liquid glass** Material 3 UI (blur on chrome only, for performance).
-
-## Requirements
-
-- Flutter SDK `^3.13` (see `pubspec.yaml`)
-- For Android/iOS/desktop toolchains, follow [Flutter install docs](https://docs.flutter.dev/get-started/install)
+Keep-style Flutter notes app with **shared_database** storage. DI via `provider` / `ProviderScope`; reactivity via `signal` / `SignalConsumer`. UI is **Material 3** via `ThemeData`.
 
 ## Quick start
 
@@ -14,64 +9,41 @@ flutter pub get
 flutter run
 ```
 
-Release APK:
-
-```bash
-flutter build apk
-```
-
-## Project layout
+## Layout
 
 ```
 lib/
-  main.dart                 # Provider root + bootstrap
-  app/                      # MaterialApp shell + rootNavigatorKey
-    notes_app.dart
-  state/                    # UI state (Provider)
-    notes_notifier.dart
-    theme_preference.dart
-  data/
-    local/notes_service.dart # ObjectBox CRUD + watch stream
-    models/                  # Entities + enums
-  features/notes/            # Screens for the notes flow
-  theme/liquid/              # Palette + Liquid* UI widgets
-  objectbox.g.dart           # Generated — do not edit by hand
-  objectbox-model.json       # ObjectBox schema — commit to git
+  main.dart
+  app/notes_app.dart          # MaterialApp + themes
+  theme/app_theme.dart        # Light / dark M3 themes
+  business/                   # NotesStore, HomeQuery, Selection, Editor, Theme
+  models/                     # Note models + enums
+  repositories/               # NotesRepository + GlobalVersionStore
+  features/notes/             # Screens, sheets, widgets
 ```
 
-### Where to change what
+## Signals
 
-| Goal | Start here |
-|------|------------|
-| New screen / flow | `lib/features/notes/` |
-| List/editor/draft logic | `lib/state/notes_notifier.dart` |
-| Database / queries | `lib/data/local/notes_service.dart` |
-| Entity fields | `lib/data/models/note_model.dart` then regenerate ObjectBox |
-| Colors, typography, liquid UI | `lib/theme/liquid/liquid_palette.dart`, `liquid_components.dart` |
-| Light/dark/system theme toggle | `theme_preference.dart` + app bar in `home_screen.dart` |
+Fine-grained rebuilds via `lib/utils/signal.dart`:
 
-## State management
+```dart
+final count = signal(0);
 
-- Single `NotesNotifier` is provided at the root in `main.dart`.
-- **Rebuild UI:** `context.watch<NotesNotifier>()`
-- **Actions (no rebuild):** `context.read<NotesNotifier>()`
+class CounterText extends SignalConsumer {
+  const CounterText({super.key});
+  @override
+  Widget build(BuildContext context) => Text('${count.value}'); // auto-tracked
+}
 
-## ObjectBox codegen
-
-After changing `@Entity()` classes:
-
-```bash
-dart run build_runner build --delete-conflicting-outputs
+// count.value++; or count.set(1); or batch(() { ... });
 ```
 
-Keep `lib/objectbox-model.json` in version control.
+## Sync
 
-## Features
+- Writes bump a global preference revision (`app.version.notes`)
+- `NotesNotifier` polls that revision every 2s and refetches via `getAll` when it changes (no `watchCollection`)
 
-- Active notes and archive (segmented control)
-- Create (bottom sheet), edit, save, archive, restore, delete
-- Theme: system → light → dark (app bar button)
+## Theming
 
-## Legacy note types
-
-`NoteType` keeps extra enum values (`images`, `trashed`, `news`) for existing database indices. The UI only uses `normal` and `archives`.
+- `AppTheme.light()` / `AppTheme.dark()` — `ColorScheme.fromSeed`, M3 components
+- Theme cycle in Settings (system / light / dark)
